@@ -32,6 +32,17 @@ contrato técnico. La interacción es en español; el código y los comentarios,
 
 Lee `reference/webgpu-architecture.md` y `reference/performance.md` antes de escribir código.
 
+## SCENE KIND — elige la arquitectura antes de codear
+Lee el **SCENE KIND** del spec (default `3d-world`). Si es **`generative-fullscreen`** (pieza VJ/
+abstracta/ambiental: UN fragment shader a pantalla completa, raymarch SDF o 2D, render a baja/alta
+resolución interna + upscale + post fijo), **NO uses** el andamiaje de mundo 3D (nada de `?calib`,
+colisión, flocking, POSES orbitales de 6 ejes); mantén sólo los hooks de captura. Lee
+**`reference/fullscreen-generative.md`** — cubre el patrón de dos pases, RENDER MODE (`pixel` nearest /
+`quality` linear), **ORIENTATION vertical nativo** (fija `W_INT` y deriva alto, cámara dolly-Y, POSES de
+4 componentes, smoke portrait con `h>w`), helpers estándar `softshadow`/`ao`, el patrón material-id, las
+palabras reservadas de WGSL y la reactividad de audio opcional/desacoplada. Es MUCHO más robusto que un
+mundo 3D para este caso de uso. El resto de esta skill aplica a `3d-world`.
+
 ## Método de trabajo
 1. **Plan de capas**: mapea cada línea del SCENE a un sistema de render (terreno, flora
    instanciada, criaturas, partículas, volumétricos, post). Define el frame graph.
@@ -104,6 +115,12 @@ Lee `reference/webgpu-architecture.md` y `reference/performance.md` antes de esc
 - [ ] Sólo `index.html`, sin fetch/CDN/assets externos.
 - [ ] Cero asignaciones por frame (revisa el cuerpo del rAF: sin `new`, `[]`, `{}`, `map`,
       template strings; scratch vectors/matrices preasignados y reutilizados).
+- [ ] **WGSL sin identificadores reservados** (bug real): evita `target`, `patch`, `sample`,
+      `filter`, `shared`, `enum`, `handle`, `mat`, `vec`, `texture` como nombres de variable/función.
+      `target` NO está en las listas típicas y rompió un shader en producción → usa `aim`/`tgt`.
+- [ ] **Material-id sin global mutable** (footgun real): si hay varios materiales, `map()` devuelve
+      `vec2<f32>(dist, id)`; si usas un `var<private>`, captúralo en un local INMEDIATAMENTE tras el
+      hit (nrm/softshadow/ao re-llaman `map()` y lo pisan). Ver `reference/fullscreen-generative.md`.
 - [ ] Controles completos y pointer lock funcionando. **(P0, bug real)** Ningún overlay
       (`#msg`, `#hud`, loaders a pantalla completa con `position:fixed; inset:0`) debe tapar el
       canvas: TODOS llevan `pointer-events:none`, o se comen el click y `requestPointerLock()`

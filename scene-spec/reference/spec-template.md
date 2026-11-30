@@ -8,8 +8,22 @@ una línea por elemento, cada una con color/forma/comportamiento específico.
 
 ---
 
-Build a real-time {{THEME}} scene that runs in the browser. It only needs to look beautiful
-and let me fly a free camera through it.
+Build a real-time {{THEME}} scene that runs in the browser.
+
+SCENE KIND: {{3d-world | generative-fullscreen}}
+- 3d-world (default): a free-fly WASD world — full contract below (orbital poses, calib, collision,
+  flocking, isolation flags). Leave the lines below as-is.
+- generative-fullscreen: ONE fullscreen fragment shader (SDF raymarch or 2D), rendered at a low/high
+  internal resolution + upscale + fixed post. Scripted camera, NOT free-fly. If you pick this, set the
+  two axes below, DROP the WASD CONTROLS / calib / collision / flocking parts of the contract, and build
+  per `scene-build/reference/fullscreen-generative.md`.
+  - RENDER MODE: {{pixel (low internal res + NEAREST upscale = big pixels) | quality (≈720p + LINEAR
+    upscale + soft shadows/AO = cinematic)}}
+  - ORIENTATION: {{landscape 16:9 | vertical 9:16}}. Vertical is DESIGNED vertical (internal res
+    portrait via W_INT, geometry stacked along Y, dolly-Y camera, POSES of 4 components yaw/pitch/dist/
+    camY, portrait smoke) — NEVER a landscape scene cropped.
+  - AUDIO REACTIVITY: {{off/time-driven (default) | real (Web Audio opt-in)}}. Off = smooth continuous
+    motion, NO fake-kick pulses — a clean base to drive with external audio later.
 
 PRIORITIES (in this order when they conflict)
 1. Visual quality

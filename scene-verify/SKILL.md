@@ -179,16 +179,31 @@ Los **tres** gates deben pasar (0 mecánico → 1 critic → 2 perf). Entrega en
 ## Extra — Video deliverable (vertical / horizontal, duración parametrizable)
 Para entregar un clip del procedural (showreel, redes, preview), usa
 **`reference/record-video.js`**: graba el fly-through determinista vía `MediaRecorder` sobre
-`canvas.captureStream()` (sin ffmpeg) y escribe un `.webm` (VP9).
+`canvas.captureStream()` (sin ffmpeg) y escribe un `.webm` (VP9). **Hace streaming de chunks a disco**,
+así que aguanta clips largos (60–120 s) de alta entropía sin reventar por `protocolTimeout` (bug real).
 ```
-node reference/record-video.js "file:///ABS/PATH/index.html" horizontal 5 video_h.webm
-node reference/record-video.js "file:///ABS/PATH/index.html" vertical  5 video_v.webm
+node reference/record-video.js "file:///ABS/PATH/index.html" horizontal 60 video_h.webm
+node reference/record-video.js "file:///ABS/PATH/index.html" vertical   60 video_v.webm
+node reference/record-video.js "file:///ABS/PATH/index.html" vertical   60 p3.webm "preset=3"
 ```
-- Orientación: `horizontal` (1920×1080) o `vertical` (1080×1920).
-- Duración: segundos (default 5, parametrizable).
-- Requiere `puppeteer-core` resoluble (mismo setup que `gate0-metrics.js`) y usa el fly-through
-  (`?flythrough=1`), así que funciona con cualquier escena que tenga los hooks de `scene-build`.
-- Guarda el clip en la carpeta de la escena (`scenes/<slug>/`).
+- Orientación: `horizontal` (1920×1080) o `vertical` (1080×1920). Duración: segundos (default 5).
+- 6º arg opcional: query extra (p.ej. `preset=3`) que se anexa a la URL — útil para UN `index.html`
+  parametrizado por `?preset=N` que genera una serie de videos desde un solo build.
+- Requiere `puppeteer-core` resoluble (mismo setup que `gate0-metrics.js`) y usa el fly-through, así que
+  funciona con cualquier escena con los hooks de `scene-build`. Guarda el clip en `scenes/<slug>/`.
+- **Export a mp4 (TouchDesigner/edición):** convierte el `.webm` con
+  `ffmpeg -y -i in.webm -c:v libx264 -crf 22 -preset medium -pix_fmt yuv420p -movflags +faststart out.mp4`.
+  **Escenas de alta entropía** (moiré, voronoi denso, campos glow) pesan muchísimo a crf bajo → sube a
+  crf 25–28. `ffmpeg-static` (npm, sin admin) sirve si no hay ffmpeg en PATH.
+- **Grabar en SECUENCIAL** (uno a la vez), no en paralelo, para capturas limpias sin contención de GPU.
+
+> **SCENE KIND `generative-fullscreen` (pieza VJ/abstracta).** Gate 0 (`?calib`, void-check de 6 poses
+> orbitales) está pensado para `3d-world`; para fullscreen generativo NO hay orientación de mundo ni
+> colisión que verificar → **omite Gate 0 de calib/colisión** y verifica con un **smoke por frame**
+> (node --check + carga sin errores WGSL/JS + `window.__ready` en default Y en `?flythrough=1`) + el
+> critic visual sobre un screenshot. Si ORIENTATION=vertical, el screenshot del critic/smoke debe ser
+> **PORTRAIT** (viewport 540×960 o 1080×1920, afirma `h>w`): el smoke landscape 1280×720 **miente** sobre
+> la composición vertical. Ver `scene-build/reference/fullscreen-generative.md`.
 
 ### Video VERTICAL enfocado en un sujeto / cámara estática (postmortem sesión 5)
 Si el pedido es un clip **vertical** centrado en un hero (p.ej. "5 videos del cadáver, sin mover la

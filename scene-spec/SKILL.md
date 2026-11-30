@@ -36,6 +36,15 @@ nubes".
   `reference/default-underwater.md` como spec final y salta al paso 3 (confirmación).
 - Si da un tema → continúa el drill-down.
 
+**Antes del drill-down, fija el SCENE KIND** (ver `spec-template.md`). Default `3d-world` (mundo
+volable). Si el tema es una **pieza VJ/abstracta/ambiental** (loop generativo, "visual para música",
+"fondo animado", "pixel art", "algo hipnótico sin cámara volable"), elige **`generative-fullscreen`** y
+fija además RENDER MODE (pixel/quality), **ORIENTATION (landscape/vertical)** y AUDIO (off por defecto).
+Pregúntalo pronto: cambia la cámara, la composición y qué partes del contrato aplican. Para
+`generative-fullscreen` muchas dimensiones del drill-down 3D (flora/flocking/set-pieces/world-bounds) no
+aplican — céntrate en motivo geométrico, paleta, tipo de movimiento y firma visual. Si ORIENTATION=
+vertical, el spec debe decir explícitamente "diseñado vertical, no horizontal recortado".
+
 ### 1. Drill-down por dimensiones
 Recorre las **10 dimensiones** de `reference/dimensions.md`. Para CADA dimensión:
 
