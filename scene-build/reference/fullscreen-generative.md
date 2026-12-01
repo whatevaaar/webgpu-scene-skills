@@ -138,6 +138,24 @@ tapa la lente al pasar su plano y arruina el frame. Pon el detalle en el **perí
 studs en esquinas) y deja el centro como punto de fuga. Verifícalo con una pose de profundidad media
 (`?pose=N`) además del frente.
 
+## Gotchas de template/encuadre (mordieron a varios builders en producción)
+- **NO pongas backticks (`` ` ``) dentro de comentarios WGSL.** El shader vive en un template literal JS
+  (`` const src = `...` ``); un backtick en un comentario del WGSL **cierra el literal** y el smoke
+  falla con un `SyntaxError` engañoso tipo "Unexpected identifier 'x'". Mordió ≥3 veces. Usa comillas
+  simples o ninguna en los comentarios del shader.
+- **El fullscreen-triangle del scaffold entrega `uv.y` creciendo hacia ABAJO en pantalla.** En escenas
+  con eje Y vertical y composición ASIMÉTRICA (crecimiento que sube, suelo abajo, frente arriba), esto
+  invierte el encuadre **silenciosamente aunque el smoke "pase"** (quedó el suelo arriba / el frente de
+  crecimiento abajo). Fix: niega el ray vertical (`pp.y = -pp.y`) tras construir `pp`. Verifica la
+  orientación mirando el smoke, no sólo que cargue.
+- **Raymarch con campos NO conservativos** (unión `min` de cajas, cubos rotados por celda, culling de
+  celdas, lattices) **salta el objeto** y deja el frame negro pese a pasar el smoke. **Clampa el paso**
+  (`t += clamp(d*0.7, 0.02, 0.4)`) siempre que el `map()` no sea una SDF métrica real.
+- **Kaleido-IFS / fold con scale-pull alto puede VACIAR el campo visible** (empuja todo fuera del rango
+  de marcha → negro). Baja iteraciones/scale y acerca la banda de pared al tubo central.
+- **Heightfields no leen de frente.** Un relieve de olas/columnas visto perpendicular parece una
+  retícula plana de azulejos; usa cámara **oblicua rasante** + teñido por altura para que el relieve lea.
+
 ## Gate visual, igual que siempre
 El RENDER MODE no exime del critic: pide explícitamente "**júzgalo como obra y vuelve a iterar**". Sin
 esa instrucción, los builders paran en "funciona" (compila y no es negro) en vez de "es bello". Confirma
