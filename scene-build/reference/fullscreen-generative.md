@@ -112,6 +112,32 @@ defecto**. Expón un uniform `aud=(kick,bass,mid,level)` y dos backends:
   **Escenas de alta entropía** (moiré, voronoi denso, campos glow) explotan de tamaño a crf bajo → sube
   a crf 25–28. `ffmpeg-static` (npm, sin admin) sirve si no hay ffmpeg en PATH.
 
+## Series: varía el ARQUETIPO ESTRUCTURAL, no la paleta (análogo generativo del anti-"mismo toolkit")
+> **Por qué (fallo real de producción).** Una serie de 20 videos verticales se construyó como 2 familias
+> (hélice de octaedros + campo de cubos orbitando) × 10 paletas. Resultado: **las 20 se veían casi
+> idénticas** — "la misma escena con otro color". Es el mismo fallo que la doctrina anti-"mismo toolkit"
+> del `3d-world`, trasladado a lo generativo: variar sólo el color NO da variedad.
+
+Cuando produzcas una **serie** de piezas generativas, cada una debe diferir en su **arquetipo
+estructural**, no en la paleta. Los ejes que SÍ dan variedad (elige distinto por pieza):
+- **Topología de composición:** objetos discretos dispersos · una sola arquitectura continua envolvente
+  que se atraviesa · estructura recursiva/fractal · retícula/lattice que se reconfigura · un único hero
+  colosal · capas/shells concéntricas · campo ondulatorio.
+- **Recorrido de cámara:** dolly/caída en Y · push-in al punto de fuga · grúa alrededor de un hero ·
+  orbital · estática con sujeto que rota · espiral.
+- **Disposición espacial:** scatter · lattice regular · anidado/recursivo · apilado · radial.
+- **Firma de sombreado:** facetas planas · bandas cuantizadas · aristas/wireframe · contacto AO duro ·
+  siluetas a contraluz.
+La paleta es el ÚLTIMO eje, no el primero. Regla práctica: si dos piezas de la serie comparten
+topología+recorrido+disposición, son la misma pieza — cambia una de esas, no el color.
+
+## Nota para arquetipos de "cámara que cae/mira por un eje" (túnel/pozo/shaft)
+Si la cámara avanza a lo largo de un eje (descenso por un pozo, vuelo por un túnel), **mantén el eje
+central DESPEJADO**: cualquier geometría que cruce el eje (p.ej. un lattice en cruz, una barra central)
+tapa la lente al pasar su plano y arruina el frame. Pon el detalle en el **perímetro** (marcos, paredes,
+studs en esquinas) y deja el centro como punto de fuga. Verifícalo con una pose de profundidad media
+(`?pose=N`) además del frente.
+
 ## Gate visual, igual que siempre
 El RENDER MODE no exime del critic: pide explícitamente "**júzgalo como obra y vuelve a iterar**". Sin
 esa instrucción, los builders paran en "funciona" (compila y no es negro) en vez de "es bello". Confirma

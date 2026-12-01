@@ -84,7 +84,13 @@ reactivity, expose a `aud=(kick,bass,mid,level)` uniform fed by Web Audio.
 
 ## Verify, then report
 Run the gates per `scene-verify` (for generative-fullscreen, skip Gate 0 calib/collision; use the
-per-frame smoke + a visual critic on a screenshot of the correct orientation). Explicitly **judge it as
-an art piece and iterate** — don't stop at "it compiles and isn't black". Report back: what you built,
+per-frame smoke + a visual critic on a screenshot of the correct orientation). For generative-fullscreen
+the **perf gate is optional/informative** — keep the `window.__perf` hook, but these lowres-upscale
+scenes have huge headroom, so don't spend cycles chasing a budget unless pacing is visibly broken.
+Note: the smoke/record tooling drives **Edge** (`msedge.exe`), not Chrome (override with `BROWSER_PATH`).
+When building a SERIES, make each piece differ by **structural archetype** (composition topology, camera
+path, spatial arrangement, shading signature) — NOT by palette; varying only color yields near-identical
+pieces (see the series note in `fullscreen-generative.md`). Explicitly **judge it as an art piece and
+iterate** — don't stop at "it compiles and isn't black". Report back: what you built,
 the scene kind/mode/orientation, smoke/verify result, deliverable paths, and any skill gaps or tooling
 bugs you hit (so the skills can be strengthened).
